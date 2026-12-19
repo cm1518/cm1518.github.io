@@ -47,6 +47,13 @@ $type-size-8                : 0.625em;  // ~10px
    Colors
    ========================================================================== */
 
+/* Notre Dame palette */
+$nd-blue                    : #0c2340; // ND Blue
+$nd-blue-light              : #1c4f8f; // lighter brand blue, used for links
+$nd-gold                    : #ae9142; // ND Gold (metallic)
+$nd-gold-bright             : #d39f10; // Dome gold, for accents on ND Blue
+$nd-navy-masthead           : true !default; // true: ND Blue header and footer; false: white header with gold rule
+
 $gray                       : #7a8288;
 $dark-gray                  : mix(#000, $gray, 40%);
 $darker-gray                : mix(#000, $gray, 60%);
@@ -57,10 +64,10 @@ $body-color                 : #fff;
 $background-color           : #fff;
 $code-background-color      : #fafafa;
 $code-background-color-dark : $light-gray;
-$text-color                 : $dark-gray;
+$text-color                 : mix($nd-blue, $dark-gray, 35%);
 $border-color               : $lighter-gray;
 
-$primary-color              : #7a8288;
+$primary-color              : $nd-blue;
 $success-color              : #62c462;
 $warning-color              : #f89406;
 $danger-color               : #ee5f5b;
@@ -90,11 +97,11 @@ $xing-color                 : #006567;
 
 
 /* links */
-$link-color                 : $info-color;
-$link-color-hover           : mix(#000, $link-color, 25%);
+$link-color                 : $nd-blue-light;
+$link-color-hover           : $nd-blue;
 $link-color-visited         : mix(#fff, $link-color, 25%);
-$masthead-link-color        : $primary-color;
-$masthead-link-color-hover  : mix(#000, $primary-color, 25%);
+$masthead-link-color        : if($nd-navy-masthead, #fff, $nd-blue);
+$masthead-link-color-hover  : if($nd-navy-masthead, $nd-gold-bright, $nd-blue-light);
 
 
 /*

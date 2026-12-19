@@ -1,0 +1,98 @@
+/* ==========================================================================
+   NOTRE DAME ACCENTS
+   Overrides on top of the theme. Colors are defined in _variables.scss.
+   ========================================================================== */
+
+/* header: gold rule under the navigation */
+.masthead {
+  border-bottom: 3px solid $nd-gold;
+
+  @if $nd-navy-masthead {
+    background: $nd-blue;
+  }
+}
+
+.greedy-nav {
+  @if $nd-navy-masthead {
+    background: $nd-blue;
+
+    button {
+      background-color: $nd-gold;
+    }
+  }
+
+  /* gold underline on hover */
+  .visible-links a:before {
+    height: 3px;
+    background: if($nd-navy-masthead, $nd-gold-bright, $nd-gold);
+  }
+
+  /* the dropdown that collects links on narrow screens stays white */
+  .hidden-links a {
+    color: $nd-blue;
+
+    &:hover {
+      color: $nd-blue;
+      background: mix(#fff, $nd-gold, 80%);
+    }
+  }
+}
+
+/* headings in ND Blue */
+h1, h2, h3, h4, h5, h6,
+.author__name {
+  color: $nd-blue;
+}
+
+.page__title {
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid mix(#fff, $nd-gold, 55%);
+}
+
+/* the home page has an empty title: no rule there */
+.page__title:empty {
+  display: none;
+}
+
+/* links: gold underline on hover */
+.page__content a:hover,
+.archive a:hover {
+  text-decoration-color: $nd-gold;
+}
+
+/* sidebar */
+.author__avatar img {
+  @include breakpoint($large) {
+    border-color: $nd-gold;
+  }
+}
+
+.author__urls .fa,
+.author__urls .fas,
+.author__urls .fab {
+  color: $nd-gold;
+}
+
+/* footer */
+.page__footer {
+  border-top: 3px solid $nd-gold;
+
+  @if $nd-navy-masthead {
+    color: mix(#fff, $nd-blue, 80%);
+    background-color: $nd-blue;
+
+    a:hover {
+      color: $nd-gold-bright;
+    }
+
+    .fa,
+    .fas,
+    .fab,
+    .far,
+    .fal {
+      color: $nd-gold-bright;
+    }
+  } @else {
+    background-color: mix(#fff, $nd-blue, 95%);
+  }
+}
