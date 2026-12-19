@@ -38,6 +38,46 @@
   }
 }
 
+/* header: ND monogram at the right end of the navigation */
+.masthead__inner-wrap {
+  display: flex;
+  align-items: center;
+
+  /* the clearfix pseudo-element would otherwise become a flex item */
+  &:after {
+    display: none;
+  }
+}
+
+.masthead__menu {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.masthead__logo {
+  flex: none;
+  margin-left: 0.75em;
+  line-height: 0;
+
+  img {
+    width: auto;
+    height: 30px;
+  }
+
+  @include breakpoint($small) {
+    margin-left: 1.5em;
+
+    img {
+      height: 40px;
+    }
+  }
+}
+
+/* leave room for the monogram on narrow phones */
+.greedy-nav {
+  min-width: 200px;
+}
+
 /* headings in ND Blue */
 h1, h2, h3, h4, h5, h6,
 .author__name {
